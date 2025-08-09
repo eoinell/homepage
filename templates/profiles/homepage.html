@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Joint Homepage{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-primary text-white" id="home">
+    <div class="container">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4 animate-fade-in">
+                    Welcome to Our Joint Homepage
+                </h1>
+                <p class="lead mb-4 animate-fade-in-delay">
+                    Discover our professional journeys, expertise, and passion projects.
+                    Two minds, endless possibilities.
+                </p>
+                <div class="d-flex gap-3 animate-fade-in-delay-2">
+                    <a href="#about" class="btn btn-light btn-lg">
+                        <i class="fas fa-user me-2"></i>Meet Us
+                    </a>
+                    <a href="#projects" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Our Work
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image animate-float">
+                    <i class="fas fa-code display-1 text-white-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator">
+        <a href="#about" class="text-white">
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5" id="about">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">About Us</h2>
+                <p class="text-muted">Get to know the people behind the work</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for person in people %}
+            <div class="col-lg-6">
+                <div class="profile-card h-100" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                {% if person.profile_image %}
+                                    <img src="{{ person.profile_image.url }}" alt="{{ person.name }}" 
+                                         class="profile-img rounded-circle mb-3">
+                                {% else %}
+                                    <div class="profile-img-placeholder rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center">
+                                        <i class="fas fa-user fa-2x text-muted"></i>
+                                    </div>
+                                {% endif %}
+                                <h3 class="h4 mb-1">{{ person.name }}</h3>
+                                <p class="text-primary fw-medium mb-3">{{ person.title }}</p>
+                                {% if person.location %}
+                                    <p class="text-muted small mb-3">
+                                        <i class="fas fa-map-marker-alt me-1"></i>{{ person.location }}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            
+                            <p class="card-text">{{ person.bio|truncatewords:30 }}</p>
+                            
+                            <!-- Social Links -->
+                            <div class="social-links text-center mb-4">
+                                {% if person.email %}
+                                    <a href="mailto:{{ person.email }}" class="btn btn-outline-primary btn-sm me-2">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                {% endif %}
+                                {% if person.linkedin %}
+                                    <a href="{{ person.linkedin }}" target="_blank" class="btn btn-outline-primary btn-sm me-2">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                {% endif %}
+                                {% if person.github %}
+                                    <a href="{{ person.github }}" target="_blank" class="btn btn-outline-primary btn-sm me-2">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                {% endif %}
+                                {% if person.website %}
+                                    <a href="{{ person.website }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-globe"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Quick Stats -->
+                            <div class="row text-center mb-4">
+                                <div class="col-4">
+                                    <div class="stat-item">
+                                        <h5 class="h6 mb-0 text-primary">{{ person.education.count }}</h5>
+                                        <small class="text-muted">Education</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-item">
+                                        <h5 class="h6 mb-0 text-primary">{{ person.job_history.count }}</h5>
+                                        <small class="text-muted">Experience</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-item">
+                                        <h5 class="h6 mb-0 text-primary">{{ person.projects.count }}</h5>
+                                        <small class="text-muted">Projects</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <a href="{% url 'profiles:person_detail' person.id %}" 
+                                   class="btn btn-primary">
+                                    View Full Profile <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Skills Section -->
+<section class="py-5 bg-light" id="skills">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">Our Expertise</h2>
+                <p class="text-muted">Technologies and skills we excel at</p>
+            </div>
+        </div>
+        
+        <div class="row" id="featured-skills">
+            <!-- Skills will be loaded via HTMX -->
+            <div class="col-12 text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-5" id="projects">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="text-muted">A showcase of our best work</p>
+            </div>
+        </div>
+        
+        <div class="row" id="featured-projects">
+            <!-- Projects will be loaded via HTMX -->
+            <div class="col-12 text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5 bg-dark text-light" id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title text-white">Get In Touch</h2>
+                <p class="text-light">Ready to collaborate? Let's talk!</p>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center">
+            {% for person in people %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="contact-card text-center p-4">
+                    <h5>{{ person.name }}</h5>
+                    {% if person.email %}
+                        <p class="mb-2">
+                            <i class="fas fa-envelope me-2"></i>
+                            <a href="mailto:{{ person.email }}" class="text-light">{{ person.email }}</a>
+                        </p>
+                    {% endif %}
+                    {% if person.phone %}
+                        <p class="mb-2">
+                            <i class="fas fa-phone me-2"></i>
+                            <a href="tel:{{ person.phone }}" class="text-light">{{ person.phone }}</a>
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- HTMX Scripts -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% if people %}
+    // Load featured skills using HTMX
+    htmx.ajax('GET', '{% url "profiles:expertise_htmx" person_id=people.first.id %}', {
+        target: '#featured-skills',
+        swap: 'innerHTML'
+    });
+    
+    // Load featured projects using HTMX
+    htmx.ajax('GET', '{% url "profiles:projects_htmx" person_id=people.first.id %}', {
+        target: '#featured-projects',
+        swap: 'innerHTML'
+    });
+    {% endif %}
+});
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<!-- AOS Animation Library -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+    });
+</script>
+{% endblock %}

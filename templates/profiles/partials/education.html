@@ -1,0 +1,45 @@
+{% if education %}
+    <div class="row">
+        {% for edu in education %}
+        <div class="col-12 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title mb-1">{{ edu.get_degree_display }} in {{ edu.field_of_study }}</h5>
+                            <h6 class="card-subtitle text-primary">{{ edu.institution }}</h6>
+                        </div>
+                        <div class="text-end">
+                            {% if edu.is_current %}
+                                <span class="badge bg-success">Current</span>
+                            {% endif %}
+                            {% if edu.gpa %}
+                                <div class="small text-muted">GPA: {{ edu.gpa }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="text-muted small mb-3">
+                        <i class="fas fa-calendar me-1"></i>
+                        {{ edu.start_date|date:"M Y" }} - 
+                        {% if edu.end_date %}
+                            {{ edu.end_date|date:"M Y" }}
+                        {% else %}
+                            Present
+                        {% endif %}
+                    </div>
+                    
+                    {% if edu.description %}
+                        <p class="card-text">{{ edu.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+        <h5 class="text-muted">No education information available</h5>
+    </div>
+{% endif %}

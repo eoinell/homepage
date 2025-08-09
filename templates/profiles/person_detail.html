@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ person.name }} - Profile{% endblock %}
+
+{% block content %}
+<!-- Profile Header -->
+<section class="profile-header bg-gradient-primary text-white py-5 mt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+                {% if person.profile_image %}
+                    <img src="{{ person.profile_image.url }}" alt="{{ person.name }}" 
+                         class="profile-img-large rounded-circle border border-3 border-white">
+                {% else %}
+                    <div class="profile-img-large rounded-circle border border-3 border-white mx-auto d-flex align-items-center justify-content-center bg-white">
+                        <i class="fas fa-user fa-4x text-muted"></i>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-md-9">
+                <h1 class="display-5 fw-bold mb-2">{{ person.name }}</h1>
+                <h2 class="h4 fw-normal mb-3 text-white-75">{{ person.title }}</h2>
+                {% if person.location %}
+                    <p class="mb-3">
+                        <i class="fas fa-map-marker-alt me-2"></i>{{ person.location }}
+                    </p>
+                {% endif %}
+                <p class="lead">{{ person.bio }}</p>
+                
+                <!-- Social Links -->
+                <div class="social-links mt-4">
+                    {% if person.email %}
+                        <a href="mailto:{{ person.email }}" class="btn btn-outline-light me-2 mb-2">
+                            <i class="fas fa-envelope me-1"></i>Email
+                        </a>
+                    {% endif %}
+                    {% if person.linkedin %}
+                        <a href="{{ person.linkedin }}" target="_blank" class="btn btn-outline-light me-2 mb-2">
+                            <i class="fab fa-linkedin me-1"></i>LinkedIn
+                        </a>
+                    {% endif %}
+                    {% if person.github %}
+                        <a href="{{ person.github }}" target="_blank" class="btn btn-outline-light me-2 mb-2">
+                            <i class="fab fa-github me-1"></i>GitHub
+                        </a>
+                    {% endif %}
+                    {% if person.website %}
+                        <a href="{{ person.website }}" target="_blank" class="btn btn-outline-light me-2 mb-2">
+                            <i class="fas fa-globe me-1"></i>Website
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profile Navigation -->
+<section class="profile-nav bg-white shadow-sm sticky-top">
+    <div class="container">
+        <nav class="nav nav-pills nav-fill py-3">
+            <a class="nav-link active" href="#education" data-bs-toggle="pill" data-target="education">
+                <i class="fas fa-graduation-cap me-1"></i>Education
+            </a>
+            <a class="nav-link" href="#expertise" data-bs-toggle="pill" data-target="expertise">
+                <i class="fas fa-cogs me-1"></i>Expertise
+            </a>
+            <a class="nav-link" href="#experience" data-bs-toggle="pill" data-target="experience">
+                <i class="fas fa-briefcase me-1"></i>Experience
+            </a>
+            <a class="nav-link" href="#projects" data-bs-toggle="pill" data-target="projects">
+                <i class="fas fa-rocket me-1"></i>Projects
+            </a>
+        </nav>
+    </div>
+</section>
+
+<!-- Profile Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="tab-content">
+            <!-- Education Tab -->
+            <div class="tab-pane fade show active" id="education">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-graduation-cap text-primary me-2"></i>Education
+                        </h3>
+                    </div>
+                </div>
+                <div id="education-content">
+                    {% include 'profiles/partials/education.html' %}
+                </div>
+            </div>
+
+            <!-- Expertise Tab -->
+            <div class="tab-pane fade" id="expertise">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-cogs text-primary me-2"></i>Expertise
+                        </h3>
+                    </div>
+                </div>
+                <div id="expertise-content">
+                    <!-- Content will be loaded via HTMX -->
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Tab -->
+            <div class="tab-pane fade" id="experience">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-briefcase text-primary me-2"></i>Work Experience
+                        </h3>
+                    </div>
+                </div>
+                <div id="experience-content">
+                    <!-- Content will be loaded via HTMX -->
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div class="tab-pane fade" id="projects">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-rocket text-primary me-2"></i>Projects
+                        </h3>
+                    </div>
+                </div>
+                
+                <!-- Project Filters -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <select class="form-select" id="project-type-filter">
+                            <option value="">All Types</option>
+                            <option value="PERSONAL">Personal</option>
+                            <option value="PROFESSIONAL">Professional</option>
+                            <option value="OPEN_SOURCE">Open Source</option>
+                            <option value="ACADEMIC">Academic</option>
+                            <option value="CLIENT">Client Work</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="project-status-filter">
+                            <option value="">All Status</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="PLANNING">Planning</option>
+                            <option value="ON_HOLD">On Hold</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="projects-content">
+                    <!-- Content will be loaded via HTMX -->
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Top Button -->
+<button class="btn btn-primary btn-floating" id="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const personId = {{ person.id }};
+    
+    // Tab switching with HTMX loading
+    document.querySelectorAll('.nav-link[data-bs-toggle="pill"]').forEach(tab => {
+        tab.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = this.getAttribute('data-target');
+            
+            // Update active tab
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('show', 'active');
+            });
+            
+            this.classList.add('active');
+            document.getElementById(target).classList.add('show', 'active');
+            
+            // Load content via HTMX if not education (already loaded)
+            if (target !== 'education') {
+                loadTabContent(target, personId);
+            }
+        });
+    });
+    
+    // Project filters
+    document.getElementById('project-type-filter').addEventListener('change', function() {
+        filterProjects(personId);
+    });
+    
+    document.getElementById('project-status-filter').addEventListener('change', function() {
+        filterProjects(personId);
+    });
+    
+    // Back to top button
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 100) {
+            backToTopBtn.style.display = 'block';
+        } else {
+            backToTopBtn.style.display = 'none';
+        }
+    });
+    
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+
+function loadTabContent(target, personId) {
+    const contentDiv = document.getElementById(target + '-content');
+    contentDiv.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>';
+    
+    let url = '';
+    switch(target) {
+        case 'expertise':
+            url = `{% url 'profiles:expertise_htmx' person_id=0 %}`.replace('0', personId);
+            break;
+        case 'experience':
+            url = `{% url 'profiles:job_history_htmx' person_id=0 %}`.replace('0', personId);
+            break;
+        case 'projects':
+            url = `{% url 'profiles:projects_htmx' person_id=0 %}`.replace('0', personId);
+            break;
+    }
+    
+    if (url) {
+        htmx.ajax('GET', url, {
+            target: '#' + target + '-content',
+            swap: 'innerHTML'
+        });
+    }
+}
+
+function filterProjects(personId) {
+    const typeFilter = document.getElementById('project-type-filter').value;
+    const statusFilter = document.getElementById('project-status-filter').value;
+    
+    const params = new URLSearchParams();
+    if (typeFilter) params.append('type', typeFilter);
+    if (statusFilter) params.append('status', statusFilter);
+    
+    const url = `{% url 'profiles:filter_projects_htmx' person_id=0 %}`.replace('0', personId) + '?' + params.toString();
+    
+    htmx.ajax('GET', url, {
+        target: '#projects-content',
+        swap: 'innerHTML'
+    });
+}
+</script>
+{% endblock %}

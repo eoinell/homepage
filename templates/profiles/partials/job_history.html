@@ -1,0 +1,79 @@
+{% if job_history %}
+    <div class="timeline">
+        {% for job in job_history %}
+        <div class="timeline-item mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h5 class="card-title mb-1">{{ job.position }}</h5>
+                                    <h6 class="card-subtitle text-primary mb-2">
+                                        {% if job.company_website %}
+                                            <a href="{{ job.company_website }}" target="_blank" class="text-decoration-none">
+                                                {{ job.company }} <i class="fas fa-external-link-alt small"></i>
+                                            </a>
+                                        {% else %}
+                                            {{ job.company }}
+                                        {% endif %}
+                                    </h6>
+                                </div>
+                                {% if job.is_current %}
+                                    <span class="badge bg-success">Current</span>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="text-muted small mb-3">
+                                <i class="fas fa-calendar me-1"></i>
+                                {{ job.start_date|date:"M Y" }} - 
+                                {% if job.end_date %}
+                                    {{ job.end_date|date:"M Y" }}
+                                {% else %}
+                                    Present
+                                {% endif %}
+                                <span class="ms-2">
+                                    <i class="fas fa-briefcase me-1"></i>{{ job.get_employment_type_display }}
+                                </span>
+                                {% if job.location %}
+                                    <span class="ms-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            {% if job.get_technologies_list %}
+                                <div class="tech-stack">
+                                    {% for tech in job.get_technologies_list %}
+                                        <span class="badge bg-light text-dark border me-1 mb-1">{{ tech }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if job.description %}
+                        <div class="mb-3">
+                            <h6 class="text-muted">Description</h6>
+                            <p class="card-text">{{ job.description|linebreaks }}</p>
+                        </div>
+                    {% endif %}
+                    
+                    {% if job.achievements %}
+                        <div>
+                            <h6 class="text-muted">Key Achievements</h6>
+                            <p class="card-text">{{ job.achievements|linebreaks }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+        <h5 class="text-muted">No work experience information available</h5>
+    </div>
+{% endif %}

@@ -1,0 +1,90 @@
+{% if projects %}
+    <div class="row g-4">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100 border-0 shadow-sm {% if project.is_featured %}border-primary{% endif %}">
+                {% if project.image %}
+                    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-project-diagram fa-3x text-muted"></i>
+                    </div>
+                {% endif %}
+                
+                {% if project.is_featured %}
+                    <div class="featured-badge">
+                        <i class="fas fa-star text-warning"></i>
+                    </div>
+                {% endif %}
+                
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-2">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-secondary">{{ project.get_project_type_display }}</span>
+                            <span class="badge 
+                                {% if project.status == 'COMPLETED' %}bg-success
+                                {% elif project.status == 'IN_PROGRESS' %}bg-primary
+                                {% elif project.status == 'PLANNING' %}bg-warning
+                                {% elif project.status == 'ON_HOLD' %}bg-secondary
+                                {% else %}bg-danger{% endif %}">
+                                {{ project.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-muted small mb-3">
+                        <i class="fas fa-calendar me-1"></i>
+                        {{ project.start_date|date:"M Y" }}
+                        {% if project.end_date %}
+                            - {{ project.end_date|date:"M Y" }}
+                        {% elif project.status == 'COMPLETED' %}
+                            - Present
+                        {% endif %}
+                    </div>
+                    
+                    <p class="card-text flex-grow-1">{{ project.description|truncatewords:20 }}</p>
+                    
+                    <!-- Technologies -->
+                    {% if project.get_technologies_list %}
+                        <div class="mb-3">
+                            <div class="tech-stack">
+                                {% for tech in project.get_technologies_list %}
+                                    <span class="badge bg-light text-dark border me-1 mb-1">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Project Links -->
+                    <div class="mt-auto">
+                        <div class="d-flex gap-2">
+                            {% if project.github_url %}
+                                <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline-primary btn-sm flex-fill">
+                                    <i class="fab fa-github me-1"></i>Code
+                                </a>
+                            {% endif %}
+                            {% if project.live_url %}
+                                <a href="{{ project.live_url }}" target="_blank" class="btn btn-primary btn-sm flex-fill">
+                                    <i class="fas fa-external-link-alt me-1"></i>Live
+                                </a>
+                            {% endif %}
+                            {% if not project.github_url and not project.live_url %}
+                                <button class="btn btn-outline-secondary btn-sm flex-fill" disabled>
+                                    <i class="fas fa-info-circle me-1"></i>Details
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-rocket fa-3x text-muted mb-3"></i>
+        <h5 class="text-muted">No projects available</h5>
+        <p class="text-muted">Check back later for exciting projects!</p>
+    </div>
+{% endif %}
